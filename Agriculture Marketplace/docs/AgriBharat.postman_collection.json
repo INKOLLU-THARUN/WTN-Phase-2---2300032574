@@ -1,0 +1,127 @@
+{
+  "info": {
+    "name": "AgriBharat Microservices API Collection",
+    "description": "End-to-end API collection routed through Spring Cloud API Gateway (http://localhost:8080)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "gatewayUrl", "value": "http://localhost:8080" },
+    { "key": "token", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "1. Auth - Login Farmer",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{gatewayUrl}}/api/auth/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"ramesh.farmer@agrimarket.in\",\n  \"password\": \"Farmer@2026\",\n  \"expectedRole\": \"FARMER\"\n}"
+        }
+      }
+    },
+    {
+      "name": "2. Auth - Login Wholesaler",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{gatewayUrl}}/api/auth/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"vikram.wholesale@agrimarket.in\",\n  \"password\": \"Buyer@2026\",\n  \"expectedRole\": \"WHOLESALER\"\n}"
+        }
+      }
+    },
+    {
+      "name": "3. Auth - Admin Login",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{gatewayUrl}}/api/auth/admin/login",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"email\": \"admin@agrimarket.in\",\n  \"password\": \"Admin@Agri2026\"\n}"
+        }
+      }
+    },
+    {
+      "name": "4. Users - 22 Scheduled Languages",
+      "request": {
+        "method": "GET",
+        "url": "{{gatewayUrl}}/api/users/languages"
+      }
+    },
+    {
+      "name": "5. Products - Search Catalog",
+      "request": {
+        "method": "GET",
+        "url": "{{gatewayUrl}}/api/products?keyword=Rice"
+      }
+    },
+    {
+      "name": "6. Pricing - Quote for Wholesaler (500 kg)",
+      "request": {
+        "method": "GET",
+        "url": "{{gatewayUrl}}/api/pricing/quote?productId=1&buyerRole=WHOLESALER&quantity=500"
+      }
+    },
+    {
+      "name": "7. Logistics - Interstate Transport Quotations",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "url": "{{gatewayUrl}}/api/logistics/quotes/public",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"pickupState\": \"Andhra Pradesh\",\n  \"deliveryState\": \"Maharashtra\",\n  \"weightKg\": 500,\n  \"coldChainRequired\": false\n}"
+        }
+      }
+    },
+    {
+      "name": "8. Orders - Place Order",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "url": "{{gatewayUrl}}/api/orders",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"items\": [{ \"productId\": 1, \"quantity\": 500 }],\n  \"deliveryState\": \"Maharashtra\",\n  \"deliveryCity\": \"Navi Mumbai\",\n  \"deliveryAddressLine\": \"APMC Yard Gate 4, Vashi\",\n  \"selectedProviderCode\": \"BHARAT-RAIL\",\n  \"coldChainRequired\": false\n}"
+        }
+      }
+    },
+    {
+      "name": "9. Payments - Initiate Sandbox Payment",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "url": "{{gatewayUrl}}/api/payments/initiate",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"orderId\": 1,\n  \"orderNumber\": \"ORD-1\",\n  \"farmerId\": 2,\n  \"paymentMethod\": \"UPI\",\n  \"gatewayProvider\": \"RAZORPAY_SANDBOX\",\n  \"maskedInstrumentHint\": \"vikram@okicici\",\n  \"totalAmount\": 20680,\n  \"farmerProceeds\": 18915,\n  \"transportAmount\": 1280,\n  \"commissionAmount\": 485\n}"
+        }
+      }
+    },
+    {
+      "name": "10. AI Agent - Listing Assistance",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" },
+          { "key": "Authorization", "value": "Bearer {{token}}" }
+        ],
+        "url": "{{gatewayUrl}}/api/ai/assist/listing",
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"imageFilename\": \"organic_sona_rice.jpg\",\n  \"farmerNotes\": \"Aged BPT 5204 paddy\",\n  \"state\": \"Andhra Pradesh\"\n}"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+You are an instructional designer.
+Create a structured course description.
+Course name: {{courseName}}
+Category: {{category}}
+Audience: {{audience}}
+Duration: {{duration}} hours
+Difficulty: {{difficulty}}
+Include description, objectives, prerequisites, topics, and expected outcomes.

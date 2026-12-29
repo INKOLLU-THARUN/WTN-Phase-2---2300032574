@@ -1,0 +1,11 @@
+<article class="lifecycle-card">
+  <span class="label">PROJECTED CONTENT</span>
+  <ng-content />
+
+  <p #viewMarker class="view-marker">
+    View initialized for {{ student.name }}
+  </p>
+  @if (viewReady) {
+    <span class="ready">ViewChild is ready</span>
+  }
+</article>

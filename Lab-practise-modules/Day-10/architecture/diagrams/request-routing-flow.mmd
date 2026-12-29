@@ -1,0 +1,8 @@
+sequenceDiagram
+    Client->>Gateway: GET /students
+    Gateway->>RequestLoggingFilter: Pre-filter
+    Gateway->>Eureka: Resolve lb://STUDENT-SERVICE
+    Eureka-->>Gateway: 127.0.0.1:8081
+    Gateway->>Student: GET /students
+    Student-->>Gateway: 200 OK
+    Gateway-->>Client: 200 OK + X-Routed-By

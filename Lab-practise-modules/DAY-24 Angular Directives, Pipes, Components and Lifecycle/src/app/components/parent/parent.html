@@ -1,0 +1,14 @@
+<article class="parent-card">
+  <span class="label">PARENT</span>
+  <h3>Student Communication Demo</h3>
+  <app-child [student]="student" (studentSelected)="onStudentSelected($event)" />
+
+  @if (selectedStudent) {
+    <div class="selected-result">
+      <strong>Parent received:</strong>
+      {{ selectedStudent.name }} ({{ selectedStudent.id }}) - {{ selectedStudent.status }}
+    </div>
+  } @else {
+    <p class="waiting">No student selected yet. Click the child button.</p>
+  }
+</article>

@@ -1,0 +1,149 @@
+{
+  "info": {
+    "name": "Student Management API",
+    "description": "CRUD requests for the in-memory Spring Boot student API.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8181"
+    }
+  ],
+  "item": [
+    {
+      "name": "Get all students",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/students"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Returns 200 with a student list', function () {",
+              "  pm.response.to.have.status(200);",
+              "  pm.expect(pm.response.json()).to.be.an('array').that.is.not.empty;",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Get student by ID",
+      "request": {
+        "method": "GET",
+        "url": "{{baseUrl}}/students/101"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Returns the requested student', function () {",
+              "  pm.response.to.have.status(200);",
+              "  pm.expect(pm.response.json().studentId).to.eql(101);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Add student",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"studentId\": 103,\n  \"studentName\": \"Sam\",\n  \"department\": \"IT\",\n  \"email\": \"sam@example.com\",\n  \"marks\": 88\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{baseUrl}}/students"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Creates the student', function () {",
+              "  pm.response.to.have.status(201);",
+              "  pm.expect(pm.response.json().studentId).to.eql(103);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Update student",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"studentId\": 103,\n  \"studentName\": \"Sam Updated\",\n  \"department\": \"CSE\",\n  \"email\": \"sam.updated@example.com\",\n  \"marks\": 92\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": "{{baseUrl}}/students/103"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Updates the existing student', function () {",
+              "  pm.response.to.have.status(200);",
+              "  pm.expect(pm.response.json().studentName).to.eql('Sam Updated');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Delete student",
+      "request": {
+        "method": "DELETE",
+        "url": "{{baseUrl}}/students/103"
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Deletes the student', function () {",
+              "  pm.response.to.have.status(204);",
+            "});"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

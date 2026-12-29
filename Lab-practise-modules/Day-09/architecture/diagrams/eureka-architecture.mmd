@@ -1,0 +1,7 @@
+flowchart TB
+    Eureka[discovery-server :8761]
+    Student[STUDENT-SERVICE :8081] -->|Register & Heartbeat| Eureka
+    Course[COURSE-SERVICE :8082] -->|Register & Heartbeat| Eureka
+    Enroll[ENROLLMENT-SERVICE :8083] -->|Register & Fetch Registry| Eureka
+    Enroll -->|http://STUDENT-SERVICE/students/{id}| Student
+    Enroll -->|http://COURSE-SERVICE/courses/{id}| Course

@@ -1,0 +1,204 @@
+{
+  "info": {
+    "name": "Day 09 Eureka Service Discovery",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "studentUrl",
+      "value": "http://localhost:8081"
+    },
+    {
+      "key": "courseUrl",
+      "value": "http://localhost:8082"
+    },
+    {
+      "key": "enrollmentUrl",
+      "value": "http://localhost:8083"
+    },
+    {
+      "key": "studentId",
+      "value": "1"
+    },
+    {
+      "key": "courseId",
+      "value": "1"
+    },
+    {
+      "key": "enrollmentId",
+      "value": "1"
+    }
+  ],
+  "item": [
+    {
+      "name": "Create Student",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{studentUrl}}/students",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"studentName\":\"Aarav Sharma\",\"email\":\"aarav@example.com\",\"department\":\"CS\",\"marks\":88.5}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('201', () => pm.response.to.have.status(201));",
+              "var j = pm.response.json(); if (j.id) pm.collectionVariables.set('studentId', j.id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Get All Students",
+      "request": {
+        "method": "GET",
+        "url": "{{studentUrl}}/students"
+      }
+    },
+    {
+      "name": "Create Course",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{courseUrl}}/courses",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"courseName\":\"Spring Cloud\",\"courseCode\":\"CS501\",\"duration\":8,\"fees\":499.0}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('201', () => pm.response.to.have.status(201));",
+              "var j = pm.response.json(); if (j.id) pm.collectionVariables.set('courseId', j.id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Get All Courses",
+      "request": {
+        "method": "GET",
+        "url": "{{courseUrl}}/courses"
+      }
+    },
+    {
+      "name": "Create Enrollment",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{enrollmentUrl}}/enrollments",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"studentId\":{{studentId}},\"courseId\":{{courseId}},\"enrollmentDate\":\"2026-12-27\",\"status\":\"ENROLLED\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('201', () => pm.response.to.have.status(201));",
+              "var j = pm.response.json(); if (j.id) pm.collectionVariables.set('enrollmentId', j.id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Get All Enrollments",
+      "request": {
+        "method": "GET",
+        "url": "{{enrollmentUrl}}/enrollments"
+      }
+    },
+    {
+      "name": "Get Enrollment By ID",
+      "request": {
+        "method": "GET",
+        "url": "{{enrollmentUrl}}/enrollments/{{enrollmentId}}"
+      }
+    },
+    {
+      "name": "Update Enrollment",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{enrollmentUrl}}/enrollments/{{enrollmentId}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"studentId\":{{studentId}},\"courseId\":{{courseId}},\"enrollmentDate\":\"2026-12-27\",\"status\":\"COMPLETED\"}"
+        }
+      }
+    },
+    {
+      "name": "Delete Enrollment",
+      "request": {
+        "method": "DELETE",
+        "url": "{{enrollmentUrl}}/enrollments/{{enrollmentId}}"
+      }
+    },
+    {
+      "name": "Invalid Student ID",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{enrollmentUrl}}/enrollments",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"studentId\":99999,\"courseId\":{{courseId}},\"enrollmentDate\":\"2026-12-27\",\"status\":\"ENROLLED\"}"
+        }
+      }
+    },
+    {
+      "name": "Invalid Course ID",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{enrollmentUrl}}/enrollments",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"studentId\":{{studentId}},\"courseId\":99999,\"enrollmentDate\":\"2026-12-27\",\"status\":\"ENROLLED\"}"
+        }
+      }
+    }
+  ]
+}

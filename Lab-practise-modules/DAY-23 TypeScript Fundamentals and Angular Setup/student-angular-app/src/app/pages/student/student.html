@@ -1,0 +1,39 @@
+<section class="profile-page">
+  <div class="profile-card">
+    <img [src]="studentImage" [alt]="student.name" class="avatar">
+    <p class="sample-label">Frontend demonstration data</p>
+    <h2>{{ student.name }}</h2>
+    <dl>
+      <div><dt>Student ID</dt><dd>{{ student.id }}</dd></div>
+      <div><dt>Department</dt><dd>{{ student.department }}</dd></div>
+      <div><dt>Course</dt><dd>{{ student.course }}</dd></div>
+      <div><dt>Year</dt><dd>{{ student.year }}</dd></div>
+    </dl>
+  </div>
+
+  <form class="profile-form" (ngSubmit)="updateProfile()">
+    <h1>Student Profile</h1>
+    <p class="form-note">Edit the name or email to see live two-way binding.</p>
+
+    <label for="name">Student Name</label>
+    <input id="name" name="name" [(ngModel)]="student.name" required>
+
+    <label for="email">Email</label>
+    <input id="email" name="email" type="email" [(ngModel)]="student.email" required>
+
+    <div class="live-preview" aria-live="polite">
+      <strong>Live preview:</strong>
+      <span>{{ student.name }} — {{ student.email }}</span>
+    </div>
+
+    <div class="actions">
+      <button type="button" class="secondary" (click)="showStudentDetails()">View Details</button>
+      <button type="submit" class="primary">Update Profile</button>
+      <button type="button" class="secondary" (click)="resetProfile()">Reset</button>
+    </div>
+
+    @if (message) {
+      <p class="message" role="status">{{ message }}</p>
+    }
+  </form>
+</section>

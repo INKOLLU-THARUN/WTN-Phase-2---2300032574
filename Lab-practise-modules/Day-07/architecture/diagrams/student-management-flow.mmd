@@ -1,0 +1,21 @@
+sequenceDiagram
+    actor Client
+    participant GW as API Gateway
+    participant SD as Service Discovery
+    participant ES as Enrollment Service
+    participant SS as Student Service
+    participant CS as Course Service
+    participant EDB as enrollment_db
+
+    Client->>GW: POST /api/enrollments (studentId, courseId)
+    GW->>SD: Resolve enrollment-service
+    SD-->>GW: Healthy instance address
+    GW->>ES: Forward request
+    ES->>SS: GET /students/{studentId}
+    SS-->>ES: 200 OK (Student details)
+    ES->>CS: GET /courses/{courseId}
+    CS-->>ES: 200 OK (Course details)
+    ES->>EDB: INSERT enrollment (ENROLLED)
+    EDB-->>ES: Saved record
+    ES-->>GW: 201 Created
+    GW-->>Client: 201 Created (Enrollment JSON)

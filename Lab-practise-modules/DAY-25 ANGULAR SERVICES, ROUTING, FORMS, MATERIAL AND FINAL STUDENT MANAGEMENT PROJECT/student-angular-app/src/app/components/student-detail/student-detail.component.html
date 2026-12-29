@@ -1,0 +1,16 @@
+<a mat-button routerLink="/students"><mat-icon>arrow_back</mat-icon> Back to Students</a>
+<mat-progress-spinner *ngIf="loading" mode="indeterminate" diameter="48"></mat-progress-spinner>
+<div *ngIf="error" class="error-banner">{{ error }}</div>
+<mat-card *ngIf="student" class="detail-card">
+  <div class="profile"><div class="avatar">{{ student.studentName.charAt(0) }}</div><div><h1>{{ student.studentName }}</h1><p>Student ID: {{ student.studentId }}</p></div></div>
+  <div class="details-grid">
+    <div><span>Email</span><strong>{{ student.email }}</strong></div>
+    <div><span>Phone</span><strong>{{ student.phone }}</strong></div>
+    <div><span>Department</span><strong>{{ student.department }}</strong></div>
+    <div><span>Course</span><strong>{{ student.course }}</strong></div>
+    <div><span>Year</span><strong>{{ student.year }}</strong></div>
+    <div><span>Admission Date</span><strong>{{ student.admissionDate || 'Not available' }}</strong></div>
+    <div><span>Status</span><strong>{{ student.status }}</strong></div>
+  </div>
+  <a mat-raised-button color="primary" [routerLink]="['/edit-student', student.studentId]"><mat-icon>edit</mat-icon> Update Student</a>
+</mat-card>

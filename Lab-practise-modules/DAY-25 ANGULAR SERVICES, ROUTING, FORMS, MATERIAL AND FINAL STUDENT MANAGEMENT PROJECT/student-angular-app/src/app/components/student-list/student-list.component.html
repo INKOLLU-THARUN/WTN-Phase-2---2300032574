@@ -1,0 +1,27 @@
+<div class="page-heading"><div><h1>Students</h1><p>Search, filter, sort and manage student records</p></div><a mat-raised-button color="primary" routerLink="/add-student"><mat-icon>person_add</mat-icon> Add Student</a></div>
+<div *ngIf="demoMode" class="demo-banner"><mat-icon>science</mat-icon> Demonstration data - not live MySQL records</div>
+<div *ngIf="success" class="success-banner">{{ success }}</div>
+<div *ngIf="error" class="error-banner">{{ error }}</div>
+<mat-card class="filter-card">
+  <mat-form-field appearance="outline"><mat-label>Search students</mat-label><mat-icon matPrefix>search</mat-icon><input matInput [(ngModel)]="searchText" (ngModelChange)="applyFilters()" placeholder="Name, ID, email, department or course"></mat-form-field>
+  <mat-form-field appearance="outline"><mat-label>Department</mat-label><mat-select [(ngModel)]="department" (selectionChange)="applyFilters()"><mat-option *ngFor="let item of departments" [value]="item">{{ item }}</mat-option></mat-select></mat-form-field>
+</mat-card>
+<mat-progress-spinner *ngIf="loading" mode="indeterminate" diameter="48"></mat-progress-spinner>
+<mat-card *ngIf="!loading" class="table-card">
+  <div class="table-wrap" *ngIf="dataSource.filteredData.length">
+    <table mat-table [dataSource]="dataSource" matSort>
+      <ng-container matColumnDef="studentId"><th mat-header-cell *matHeaderCellDef mat-sort-header>ID</th><td mat-cell *matCellDef="let student">{{ student.studentId }}</td></ng-container>
+      <ng-container matColumnDef="studentName"><th mat-header-cell *matHeaderCellDef mat-sort-header>Name</th><td mat-cell *matCellDef="let student">{{ student.studentName }}</td></ng-container>
+      <ng-container matColumnDef="email"><th mat-header-cell *matHeaderCellDef mat-sort-header>Email</th><td mat-cell *matCellDef="let student">{{ student.email }}</td></ng-container>
+      <ng-container matColumnDef="department"><th mat-header-cell *matHeaderCellDef mat-sort-header>Department</th><td mat-cell *matCellDef="let student">{{ student.department }}</td></ng-container>
+      <ng-container matColumnDef="course"><th mat-header-cell *matHeaderCellDef mat-sort-header>Course</th><td mat-cell *matCellDef="let student">{{ student.course }}</td></ng-container>
+      <ng-container matColumnDef="year"><th mat-header-cell *matHeaderCellDef mat-sort-header>Year</th><td mat-cell *matCellDef="let student">{{ student.year }}</td></ng-container>
+      <ng-container matColumnDef="status"><th mat-header-cell *matHeaderCellDef mat-sort-header>Status</th><td mat-cell *matCellDef="let student"><mat-chip [class.active]="student.status === 'Active'">{{ student.status }}</mat-chip></td></ng-container>
+      <ng-container matColumnDef="actions"><th mat-header-cell *matHeaderCellDef>Actions</th><td mat-cell *matCellDef="let student"><a mat-icon-button [routerLink]="['/students', student.studentId]" title="View"><mat-icon>visibility</mat-icon></a><a mat-icon-button [routerLink]="['/edit-student', student.studentId]" title="Edit"><mat-icon>edit</mat-icon></a><button mat-icon-button color="warn" (click)="deleteStudent(student)" title="Delete"><mat-icon>delete</mat-icon></button></td></ng-container>
+      <tr mat-header-row *matHeaderRowDef="displayedColumns"></tr>
+      <tr mat-row *matRowDef="let row; columns: displayedColumns"></tr>
+    </table>
+  </div>
+  <div *ngIf="!dataSource.filteredData.length" class="empty-state"><mat-icon>person_search</mat-icon><h3>No students found</h3><p>Try changing the search or department filter.</p></div>
+  <mat-paginator [pageSize]="5" [pageSizeOptions]="[5,10,25]" showFirstLastButtons></mat-paginator>
+</mat-card>

@@ -1,0 +1,22 @@
+server:
+  port: 8084
+spring:
+  application:
+    name: ai-service
+  datasource:
+    url: jdbc:h2:mem:aieval
+    driver-class-name: org.h2.Driver
+    username: sa
+    password: ""
+  jpa:
+    hibernate:
+      ddl-auto: update
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics,prometheus
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/

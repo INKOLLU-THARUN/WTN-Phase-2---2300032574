@@ -1,0 +1,14 @@
+com\wtn\day_3\repository\DepartmentRepository.class
+com\wtn\day_3\model\Address.class
+com\wtn\day_3\StudentManagementApplication.class
+com\wtn\day_3\dto\CreateStudentRequest$AddressRequest.class
+com\wtn\day_3\controller\CourseController.class
+com\wtn\day_3\repository\CourseRepository.class
+com\wtn\day_3\dto\CreateStudentRequest.class
+com\wtn\day_3\model\Course.class
+com\wtn\day_3\repository\StudentRepository.class
+com\wtn\day_3\controller\StudentController.class
+com\wtn\day_3\model\Department.class
+com\wtn\day_3\dto\NamedEntityRequest.class
+com\wtn\day_3\controller\DepartmentController.class
+com\wtn\day_3\model\Student.class

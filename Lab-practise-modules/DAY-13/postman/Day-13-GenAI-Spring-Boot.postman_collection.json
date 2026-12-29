@@ -1,0 +1,24 @@
+{
+  "info": {
+    "name": "Day 13 GenAI Spring Boot",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {"key": "baseUrl", "value": "http://localhost:8080"}
+  ],
+  "item": [
+    {"name":"Create Student","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"url":"{{baseUrl}}/students","body":{"mode":"raw","raw":"{\"name\":\"Rahul\",\"email\":\"rahul@example.com\",\"department\":\"Computer Science\",\"age\":20,\"marks\":85,\"skills\":[\"Java\",\"Spring Boot\"]}"}}},
+    {"name":"Get Students","request":{"method":"GET","url":"{{baseUrl}}/students"}},
+    {"name":"Create Course","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"url":"{{baseUrl}}/courses","body":{"mode":"raw","raw":"{\"courseName\":\"Spring Boot Fundamentals\",\"description\":\"Build and test Spring Boot services.\",\"duration\":24,\"instructor\":\"Ada Lovelace\",\"category\":\"Backend\",\"difficultyLevel\":\"BEGINNER\"}"}},
+    {"name":"Get Courses","request":{"method":"GET","url":"{{baseUrl}}/courses"}},
+    {"name":"Create Enrollment","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"url":"{{baseUrl}}/enrollments","body":{"mode":"raw","raw":"{\"studentId\":1,\"courseId\":1}"}}},
+    {"name":"Get Enrollments","request":{"method":"GET","url":"{{baseUrl}}/enrollments"}},
+    {"name":"Student Summary Mock","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"url":"{{baseUrl}}/ai/student-summary","body":{"mode":"raw","raw":"{\"name\":\"Rahul\",\"department\":\"Computer Science\",\"marks\":85,\"skills\":[\"Java\",\"Spring Boot\"]}"}},
+    {"name":"Course Recommendation Mock","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"url":"{{baseUrl}}/ai/course-recommendation","body":{"mode":"raw","raw":"{\"interests\":[\"Java\",\"Cloud\"],\"goal\":\"Backend developer\",\"availableCourses\":[\"Spring Boot Fundamentals\"]}"}},
+    {"name":"Learning Roadmap Mock","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"url":"{{baseUrl}}/ai/learning-roadmap","body":{"mode":"raw","raw":"{\"goal\":\"Become a Java backend developer\",\"currentLevel\":\"Beginner\",\"weeks\":8}"}},
+    {"name":"Performance Feedback Mock","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"url":"{{baseUrl}}/ai/performance-feedback","body":{"mode":"raw","raw":"{\"studentName\":\"Rahul\",\"marks\":72,\"attendance\":88,\"subjectNotes\":\"Strong Java basics\"}"}},
+    {"name":"Course Description Mock","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"url":"{{baseUrl}}/ai/course-description","body":{"mode":"raw","raw":"{\"courseName\":\"Spring Boot Fundamentals\",\"category\":\"Backend\",\"audience\":\"Java developers\",\"durationHours\":24,\"difficultyLevel\":\"BEGINNER\"}"}},
+    {"name":"Invalid Learning Roadmap","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"url":"{{baseUrl}}/ai/learning-roadmap","body":{"mode":"raw","raw":"{}"}}},
+    {"name":"Invalid Student Marks","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"url":"{{baseUrl}}/ai/performance-feedback","body":{"mode":"raw","raw":"{\"studentName\":\"Rahul\",\"marks\":150,\"attendance\":101}"}}}
+  ]
+}

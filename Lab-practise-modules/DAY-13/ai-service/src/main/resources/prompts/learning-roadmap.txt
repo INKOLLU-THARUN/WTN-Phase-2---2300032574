@@ -1,0 +1,5 @@
+You are a learning coach.
+Create a structured roadmap for: {{goal}}
+Current level: {{currentLevel}}
+Duration: {{weeks}} weeks
+Include weekly milestones, learning outcomes, and a final project.

@@ -1,0 +1,22 @@
+{
+  "name": "day-23-typescript-practice",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "tsc",
+    "clean": "node -e \"require('fs').rmSync('dist',{recursive:true,force:true})\"",
+    "exercise:1": "npm run build && node dist/01-variables.js",
+    "exercise:2": "npm run build && node dist/02-data-types.js",
+    "exercise:3": "npm run build && node dist/03-arrays.js",
+    "exercise:4": "npm run build && node dist/04-functions.js",
+    "exercise:5": "npm run build && node dist/05-loops.js",
+    "exercise:6": "npm run build && node dist/06-conditions.js",
+    "exercise:7": "npm run build && node dist/07-student-class.js",
+    "exercise:8": "npm run build && node dist/08-inheritance.js",
+    "exercise:9": "npm run build && node dist/09-interfaces.js",
+    "exercise:10": "npm run build && node dist/10-student-array.js"
+  },
+  "devDependencies": {
+    "typescript": "latest"
+  }
+}

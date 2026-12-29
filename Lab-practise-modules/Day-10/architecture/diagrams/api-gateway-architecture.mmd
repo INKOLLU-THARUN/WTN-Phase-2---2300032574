@@ -1,0 +1,6 @@
+flowchart LR
+    Client --> Gateway[:8080 api-gateway]
+    Gateway --> Eureka[:8761 discovery-server]
+    Gateway -->|lb://STUDENT-SERVICE| Student[:8081]
+    Gateway -->|lb://COURSE-SERVICE| Course[:8082]
+    Gateway -->|lb://ENROLLMENT-SERVICE| Enroll[:8083]

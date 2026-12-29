@@ -1,0 +1,9 @@
+flowchart TB
+    Client[Client / Postman / Browser] -->|HTTP :8080| Monolith[Student Management Monolith]
+    subgraph Monolith[Spring Boot Monolith]
+        Controller[StudentController]
+        Service[StudentService]
+        Repository[StudentRepository]
+        Controller --> Service --> Repository
+    end
+    Repository -->|JPA / JDBC| DB[(H2 Database: studentdb)]

@@ -1,0 +1,15 @@
+import { ApplicationConfig, provideBrowserGlobalErrorListeners } from '@angular/core';
+import { provideRouter } from '@angular/router';
+import { provideHttpClient } from '@angular/common/http';
+import { routes } from './app.routes';
+import { API_BASE_URL, DEMO_MODE } from './config/api.config';
+
+export const appConfig: ApplicationConfig = {
+  providers: [
+    provideBrowserGlobalErrorListeners(),
+    provideRouter(routes),
+    provideHttpClient(),
+    { provide: API_BASE_URL, useValue: 'http://localhost:8080' },
+    { provide: DEMO_MODE, useValue: true },
+  ]
+};

@@ -1,0 +1,16 @@
+{
+  "name": "day-22-node-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Node.js HTTP student API for Day 22",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js",
+    "demo:modules": "node examples/modules-demo.js",
+    "demo:buffer-stream": "node examples/buffer-stream-demo.js",
+    "demo:file-system": "node examples/file-system-demo.js"
+  },
+  "keywords": ["node", "http", "student-api"],
+  "license": "MIT"
+}

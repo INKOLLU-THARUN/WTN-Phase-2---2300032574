@@ -1,0 +1,151 @@
+<header class="app-header">
+  <div class="header-inner">
+    <div>
+      <p class="eyebrow">Student Management System</p>
+      <h1>{{ title }}</h1>
+    </div>
+    <nav>
+      <a href="#student-list">Students</a>
+      <a href="#communication">Communication</a>
+      <a href="#lifecycle">Lifecycle</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div>
+      <p class="section-kicker">Angular practical lab</p>
+      <h2>Directives, Pipes, Components &amp; Lifecycle</h2>
+      <p>Explore modern control flow, reusable components, data binding, filtering, and lifecycle hooks in one student application.</p>
+    </div>
+  </section>
+
+  <section class="panel" id="control-flow">
+    <div class="section-heading">
+      <div><p class="section-kicker">Part A</p><h2>Modern Angular Control Flow</h2></div>
+    </div>
+
+    <button type="button" class="secondary-button" (click)="showStudentInfo = !showStudentInfo">
+      {{ showStudentInfo ? 'Hide' : 'Show' }} Student Information
+    </button>
+
+    @if (showStudentInfo) {
+      @if (students.length > 0) {
+        <div class="student-grid compact">
+          @for (student of students; track student.id) {
+            <article class="demo-card">
+              <h3>{{ student.name }}</h3>
+              <p>{{ student.department }} - {{ student.course }}</p>
+              @switch (student.status) {
+                @case ('Active') { <span class="status-pill status-active">Active: Currently studying</span> }
+                @case ('Inactive') { <span class="status-pill status-inactive">Inactive: Currently not enrolled</span> }
+                @case ('Graduated') { <span class="status-pill status-graduated">Graduated: Completed course</span> }
+              }
+            </article>
+          }
+        </div>
+      } @else {
+        <p class="empty-state">No students are available.</p>
+      }
+    } @else {
+      <p class="empty-state">Student information is hidden.</p>
+    }
+  </section>
+
+  <section class="panel" id="structural-directives">
+    <div class="section-heading">
+      <div><p class="section-kicker">Part B</p><h2>Traditional Structural Directives</h2></div>
+    </div>
+
+    <div *ngIf="showStudentInfo; else hiddenInformation" class="traditional-list">
+      <article *ngFor="let student of students" class="demo-card">
+        <h3>{{ student.name }}</h3>
+        <p>{{ student.department }} | {{ student.course }}</p>
+        <span [ngSwitch]="student.status">
+          <span *ngSwitchCase="'Active'">Active student</span>
+          <span *ngSwitchCase="'Inactive'">Inactive student</span>
+          <span *ngSwitchCase="'Graduated'">Graduated student</span>
+          <span *ngSwitchDefault>Unknown status</span>
+        </span>
+      </article>
+    </div>
+    <ng-template #hiddenInformation>
+      <p class="empty-state">*ngIf is hiding the student list.</p>
+    </ng-template>
+  </section>
+
+  <section class="panel" id="attribute-directives">
+    <div class="section-heading">
+      <div><p class="section-kicker">Part C</p><h2>Attribute Directives</h2></div>
+    </div>
+    <div class="attribute-controls">
+      <label for="status">Choose status</label>
+      <select id="status" [(ngModel)]="selectedStatus">
+        <option>Active</option>
+        <option>Inactive</option>
+        <option>Graduated</option>
+      </select>
+      <label for="fontSize">Font size: {{ fontSize }}px</label>
+      <input id="fontSize" type="range" min="14" max="24" [(ngModel)]="fontSize" />
+    </div>
+    <div class="ng-style-demo" [ngStyle]="{
+      color: selectedStatus === 'Active' ? '#166534' : selectedStatus === 'Inactive' ? '#991b1b' : '#1e40af',
+      'background-color': selectedStatus === 'Active' ? '#dcfce7' : selectedStatus === 'Inactive' ? '#fee2e2' : '#dbeafe',
+      'font-size.px': fontSize
+    }" [ngClass]="statusClass(selectedStatus)">
+      Dynamic status: {{ selectedStatus }}
+    </div>
+  </section>
+
+  <section class="panel" id="pipes">
+    <div class="section-heading">
+      <div><p class="section-kicker">Part D</p><h2>Built-in Pipes</h2></div>
+    </div>
+    <div class="pipe-grid">
+      <article><span>UpperCasePipe</span><strong>{{ students[0].name | uppercase }}</strong></article>
+      <article><span>LowerCasePipe</span><strong>{{ students[0].department | lowercase }}</strong></article>
+      <article><span>DatePipe</span><strong>{{ students[0].admissionDate | date:'mediumDate' }}</strong></article>
+      <article><span>CurrencyPipe</span><strong>{{ students[0].fee | currency:'INR':'symbol':'1.0-0' }}</strong></article>
+      <article><span>DecimalPipe</span><strong>{{ students[0].marks | number:'1.1-2' }}%</strong></article>
+    </div>
+  </section>
+
+  <section class="panel" id="student-list">
+    <div class="section-heading">
+      <div><p class="section-kicker">Part E &amp; G</p><h2>Student List and Reusable Cards</h2></div>
+    </div>
+    <app-student-list />
+  </section>
+
+  <section class="panel" id="communication">
+    <div class="section-heading">
+      <div><p class="section-kicker">Part F</p><h2>Parent-Child Communication</h2></div>
+    </div>
+    <app-parent />
+  </section>
+
+  <section class="panel" id="lifecycle">
+    <div class="section-heading">
+      <div><p class="section-kicker">Part H &amp; I</p><h2>Lifecycle Demo</h2></div>
+      <div class="button-row">
+        <button type="button" class="primary-button" (click)="updateLifecycleStudent()">Update Input</button>
+        <button type="button" class="secondary-button" (click)="lifecycleVisible = !lifecycleVisible">
+          {{ lifecycleVisible ? 'Hide' : 'Show' }} Lifecycle Component
+        </button>
+      </div>
+    </div>
+    @if (lifecycleVisible) {
+      <app-lifecycle-demo [student]="lifecycleStudent">
+        <h3>{{ lifecycleStudent.name }}</h3>
+        <p>Status: {{ lifecycleStudent.status }} | Marks: {{ lifecycleStudent.marks | number:'1.1-1' }}</p>
+      </app-lifecycle-demo>
+    } @else {
+      <p class="empty-state">Lifecycle component was destroyed. Open the browser console to see ngOnDestroy.</p>
+    }
+  </section>
+</main>
+
+<footer>
+  <p>Day-24 Angular Directives, Pipes, Components and Lifecycle Lab</p>
+</footer>

@@ -1,0 +1,25 @@
+<div class="list-toolbar">
+  <label for="department">Filter by department</label>
+  <select id="department" [(ngModel)]="selectedDepartment">
+    <option>All Departments</option>
+    @for (department of departments; track department) {
+      <option [value]="department">{{ department }}</option>
+    }
+  </select>
+</div>
+
+@if (filteredStudents.length > 0) {
+  <div class="student-grid">
+    @for (student of filteredStudents; track student.id) {
+      <app-student-card [student]="student" (selected)="selectStudent($event)" />
+    }
+  </div>
+} @else {
+  <p class="empty-state">No students match the selected department.</p>
+}
+
+@if (selectedStudent) {
+  <div class="selection-banner">
+    Selected card: <strong>{{ selectedStudent.name }}</strong>
+  </div>
+}

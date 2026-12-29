@@ -1,0 +1,22 @@
+:host { display: block; }
+.student-card {
+  height: 100%;
+  border: 1px solid #e2e8f0;
+  border-top: 5px solid;
+  border-radius: 14px;
+  background: #fff;
+  padding: 1.25rem;
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.07);
+}
+.card-heading { display: flex; justify-content: space-between; gap: 1rem; }
+.student-id { color: #64748b; font-size: 0.75rem; font-weight: 800; }
+h3 { margin: 0.2rem 0 0; color: #0f172a; }
+.email { color: #64748b; overflow-wrap: anywhere; }
+.status-pill { align-self: start; border-radius: 999px; padding: 0.35rem 0.65rem; font-size: 0.78rem; font-weight: 800; }
+.status-active { color: #166534; background: #dcfce7; }
+.status-inactive { color: #991b1b; background: #fee2e2; }
+.status-graduated { color: #1e40af; background: #dbeafe; }
+dl { display: grid; gap: 0.65rem; }
+dl div { display: flex; justify-content: space-between; gap: 1rem; }
+dt { color: #64748b; } dd { margin: 0; text-align: right; font-weight: 700; }
+.select-button { width: 100%; margin-top: 1rem; border: 0; border-radius: 8px; background: #312e81; color: #fff; padding: 0.75rem; font-weight: 800; cursor: pointer; }

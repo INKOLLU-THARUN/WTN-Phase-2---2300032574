@@ -1,0 +1,6 @@
+stateDiagram-v2
+    [*] --> CLOSED
+    CLOSED --> OPEN: Failure rate >= 50%
+    OPEN --> HALF_OPEN: Wait duration (10s) elapsed
+    HALF_OPEN --> CLOSED: Permitted calls succeed
+    HALF_OPEN --> OPEN: Permitted call fails

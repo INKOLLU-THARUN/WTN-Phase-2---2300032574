@@ -1,0 +1,14 @@
+E:\WTN-FullStack-Practice\DAY-3\src\main\java\com\wtn\day_3\controller\CourseController.java
+E:\WTN-FullStack-Practice\DAY-3\src\main\java\com\wtn\day_3\controller\DepartmentController.java
+E:\WTN-FullStack-Practice\DAY-3\src\main\java\com\wtn\day_3\controller\StudentController.java
+E:\WTN-FullStack-Practice\DAY-3\src\main\java\com\wtn\day_3\dto\CreateStudentRequest.java
+E:\WTN-FullStack-Practice\DAY-3\src\main\java\com\wtn\day_3\dto\NamedEntityRequest.java
+E:\WTN-FullStack-Practice\DAY-3\src\main\java\com\wtn\day_3\dto\StudentResponse.java
+E:\WTN-FullStack-Practice\DAY-3\src\main\java\com\wtn\day_3\model\Address.java
+E:\WTN-FullStack-Practice\DAY-3\src\main\java\com\wtn\day_3\model\Course.java
+E:\WTN-FullStack-Practice\DAY-3\src\main\java\com\wtn\day_3\model\Department.java
+E:\WTN-FullStack-Practice\DAY-3\src\main\java\com\wtn\day_3\model\Student.java
+E:\WTN-FullStack-Practice\DAY-3\src\main\java\com\wtn\day_3\repository\CourseRepository.java
+E:\WTN-FullStack-Practice\DAY-3\src\main\java\com\wtn\day_3\repository\DepartmentRepository.java
+E:\WTN-FullStack-Practice\DAY-3\src\main\java\com\wtn\day_3\repository\StudentRepository.java
+E:\WTN-FullStack-Practice\DAY-3\src\main\java\com\wtn\day_3\StudentManagementApplication.java

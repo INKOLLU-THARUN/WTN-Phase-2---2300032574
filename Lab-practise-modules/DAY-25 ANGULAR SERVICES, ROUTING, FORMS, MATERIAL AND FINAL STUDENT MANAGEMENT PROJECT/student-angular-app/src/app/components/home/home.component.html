@@ -1,0 +1,21 @@
+<div class="page-heading">
+  <div><h1>Dashboard</h1><p>Student Management overview</p></div>
+  <a mat-raised-button color="primary" routerLink="/add-student"><mat-icon>person_add</mat-icon> Register Student</a>
+</div>
+<div *ngIf="demoMode" class="demo-banner"><mat-icon>science</mat-icon> Demonstration mode: records are stored in browser local storage, not MySQL.</div>
+<mat-progress-spinner *ngIf="loading" mode="indeterminate" diameter="48"></mat-progress-spinner>
+<div *ngIf="error" class="error-banner">{{ error }}</div>
+<section class="stats" *ngIf="!loading">
+  <mat-card><mat-icon>groups</mat-icon><div><strong>{{ students.length }}</strong><span>Total Students</span></div></mat-card>
+  <mat-card><mat-icon class="active">check_circle</mat-icon><div><strong>{{ activeCount }}</strong><span>Active</span></div></mat-card>
+  <mat-card><mat-icon class="inactive">pause_circle</mat-icon><div><strong>{{ inactiveCount }}</strong><span>Inactive</span></div></mat-card>
+</section>
+<section class="dashboard-grid" *ngIf="!loading">
+  <mat-card><mat-card-header><mat-card-title>Department Summary</mat-card-title></mat-card-header><mat-card-content>
+    <div class="department-row" *ngFor="let department of departments()"><span>{{ department }}</span><strong>{{ departmentCount(department) }}</strong></div>
+  </mat-card-content></mat-card>
+  <mat-card><mat-card-header><mat-card-title>Quick Actions</mat-card-title></mat-card-header><mat-card-content class="actions">
+    <a mat-stroked-button routerLink="/students"><mat-icon>list</mat-icon> View Students</a>
+    <a mat-stroked-button routerLink="/add-student"><mat-icon>person_add</mat-icon> Add Student</a>
+  </mat-card-content></mat-card>
+</section>

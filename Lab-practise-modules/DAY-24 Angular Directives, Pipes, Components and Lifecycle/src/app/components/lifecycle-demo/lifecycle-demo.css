@@ -1,0 +1,4 @@
+.lifecycle-card { border: 1px solid #a7f3d0; border-radius: 12px; background: #f0fdfa; padding: 1.25rem; }
+.label { color: #047857; font-size: 0.75rem; font-weight: 900; }
+.view-marker { color: #334155; }
+.ready { display: inline-block; border-radius: 999px; background: #d1fae5; color: #065f46; padding: 0.35rem 0.65rem; font-weight: 800; }

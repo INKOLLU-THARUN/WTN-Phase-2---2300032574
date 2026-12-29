@@ -1,0 +1,88 @@
+{
+  "info": {
+    "name": "Day 04 - Exception Handling and Validation",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Test CRUD, not-found, duplicate email and validation."
+  },
+  "item": [
+    {
+      "name": "Create valid student",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"studentName\": \"Ananya Rao\",\n  \"department\": \"CSE\",\n  \"email\": \"ananya@example.com\",\n  \"marks\": 88\n}"
+        },
+        "url": "http://localhost:8080/students"
+      }
+    },
+    {
+      "name": "Get all students",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/students"
+      }
+    },
+    {
+      "name": "Get student by ID (1)",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/students/1"
+      }
+    },
+    {
+      "name": "Duplicate email (expect 409)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"studentName\": \"Duplicate Student\",\n  \"department\": \"ECE\",\n  \"email\": \"ananya@example.com\",\n  \"marks\": 75\n}"
+        },
+        "url": "http://localhost:8080/students"
+      }
+    },
+    {
+      "name": "Invalid data (expect 400)",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"studentName\": \"\",\n  \"department\": \"CSE\",\n  \"email\": \"not-an-email\",\n  \"marks\": 120\n}"
+        },
+        "url": "http://localhost:8080/students"
+      }
+    },
+    {
+      "name": "Not found (expect 404)",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/students/99999"
+      }
+    },
+    {
+      "name": "Delete student (1)",
+      "request": {
+        "method": "DELETE",
+        "url": "http://localhost:8080/students/1"
+      }
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+# Environment files (keep .env.example committed)
+.env
+.env.*
+!.env.example
+
+# Build outputs
+**/target/
+**/dist/
+**/out-tsc/
+**/.angular/
+**/node_modules/
+
+# Local uploads and logs
+uploads/
+*.log
+
+# IDE / OS metadata
+.idea/
+*.iml
+.DS_Store
+Thumbs.db

@@ -1,0 +1,128 @@
+{
+  "info": {
+    "name": "Day 11 Resilience4j",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "gatewayUrl",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "studentId",
+      "value": "1"
+    },
+    {
+      "key": "courseId",
+      "value": "1"
+    },
+    {
+      "key": "enrollmentId",
+      "value": "1"
+    }
+  ],
+  "item": [
+    {
+      "name": "Create Student",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{gatewayUrl}}/students",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"studentName\":\"Aarav Sharma\",\"email\":\"aarav@example.com\",\"department\":\"CS\",\"marks\":88.5}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('201', () => pm.response.to.have.status(201)); var j = pm.response.json(); if (j.id) pm.collectionVariables.set('studentId', j.id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Create Course",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{gatewayUrl}}/courses",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"courseName\":\"Resilience4j Patterns\",\"courseCode\":\"CS701\",\"duration\":6,\"fees\":399.0}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('201', () => pm.response.to.have.status(201)); var j = pm.response.json(); if (j.id) pm.collectionVariables.set('courseId', j.id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Create Enrollment",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{gatewayUrl}}/enrollments",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"studentId\":{{studentId}},\"courseId\":{{courseId}},\"enrollmentDate\":\"2026-12-27\",\"status\":\"ENROLLED\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "pm.test('201 or 429 or 503', () => pm.expect([201,429,503]).to.include(pm.response.code));"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Get Enrollment",
+      "request": {
+        "method": "GET",
+        "url": "{{gatewayUrl}}/enrollments/{{enrollmentId}}"
+      }
+    },
+    {
+      "name": "Circuit Breaker Actuator",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8083/actuator/circuitbreakers"
+      }
+    },
+    {
+      "name": "Rate Limiter Actuator",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8083/actuator/ratelimiters"
+      }
+    }
+  ]
+}

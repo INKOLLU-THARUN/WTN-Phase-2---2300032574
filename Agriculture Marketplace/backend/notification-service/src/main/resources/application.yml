@@ -1,0 +1,41 @@
+server:
+  port: 8089
+
+spring:
+  application:
+    name: notification-service
+  datasource:
+    url: ${SPRING_DATASOURCE_URL:jdbc:mysql://localhost:3306/agri_notification_db?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Kolkata}
+    username: ${SPRING_DATASOURCE_USERNAME:agri_user}
+    password: ${SPRING_DATASOURCE_PASSWORD:agri_pass_2026}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+  kafka:
+    bootstrap-servers: ${SPRING_KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    consumer:
+      group-id: notification-service-group
+      auto-offset-reset: earliest
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        spring.json.trusted.packages: "com.agrimarket.common.events"
+
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_CLIENT_SERVICEURL_DEFAULTZONE:http://localhost:8761/eureka/}
+
+jwt:
+  secret: ${JWT_SECRET:AgriMarketplaceSuperSecretJwtKeyForProduction2026IndiaMustBeAtLeast256Bits}
+
+internal:
+  service-token: ${INTERNAL_SERVICE_TOKEN:agri-internal-dev-token-change-in-prod}
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

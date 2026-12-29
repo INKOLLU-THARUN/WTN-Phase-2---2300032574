@@ -1,0 +1,59 @@
+package com.wtn.day_1.model;
+
+public class Student {
+	private int stdid,stdmarks;
+	private String stdname,dept,email;
+	
+	public Student();
+	
+	public Student(int stdid,String stdname,String dept,String email,int stdmarks) {
+		this.stdid=stdid;
+		this.stdname=stdname;
+		this.dept=dept;
+		this.email=email;
+		this.stdmarks=stdmarks;
+		
+	}
+
+	public int getStudentID() {
+		return stdid;
+	}
+
+	public void setStudentID(int stdid) {
+		this.stdid = stdid;
+	}
+
+	public int getStudentMarks() {
+		return stdmarks;
+	}
+
+	public void setStudentMarks(int stdmarks) {
+		this.stdmarks = stdmarks;
+	}
+
+	public String getStudentName() {
+		return stdname;
+	}
+
+	public void setStudentName(String stdname) {
+		this.stdname = stdname;
+	}
+
+	public String getDepartment() {
+		return dept;
+	}
+
+	public void setDepartment(String dept) {
+		this.dept = dept;
+	}
+
+	public String getEmail() {
+		return email;
+	}
+
+	public void setEmail(String email) {
+		this.email = email;
+	}
+	
+	
+}

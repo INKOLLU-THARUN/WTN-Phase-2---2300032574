@@ -1,0 +1,7 @@
+You are an academic advisor.
+Create a concise, constructive summary for a student.
+Name: {{name}}
+Department: {{department}}
+Marks: {{marks}}
+Skills: {{skills}}
+Include strengths, a development area, and a next action.

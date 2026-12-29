@@ -1,0 +1,14 @@
+{
+  "info": {"name": "Day-15 Student API", "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"},
+  "item": [
+    {"name":"Create student","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"url":"http://localhost:8081/api/students","body":{"mode":"raw","raw":"{\"name\":\"Asha\",\"email\":\"asha@example.com\",\"department\":\"CSE\"}"}}},
+    {"name":"Get student","request":{"method":"GET","url":"http://localhost:8081/api/students/1"}},
+    {"name":"Get all students","request":{"method":"GET","url":"http://localhost:8081/api/students"}},
+    {"name":"Update student","request":{"method":"PUT","header":[{"key":"Content-Type","value":"application/json"}],"url":"http://localhost:8081/api/students/1","body":{"mode":"raw","raw":"{\"name\":\"Asha Kumar\",\"email\":\"asha@example.com\",\"department\":\"IT\"}"}}},
+    {"name":"Delete student","request":{"method":"DELETE","url":"http://localhost:8081/api/students/1"}},
+    {"name":"Invalid email","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"url":"http://localhost:8081/api/students","body":{"mode":"raw","raw":"{\"name\":\"Asha\",\"email\":\"bad-email\",\"department\":\"CSE\"}"}}},
+    {"name":"Missing fields","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"url":"http://localhost:8081/api/students","body":{"mode":"raw","raw":"{\"department\":\"CSE\"}"}}},
+    {"name":"Malformed JSON","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"url":"http://localhost:8081/api/students","body":{"mode":"raw","raw":"{bad"}}},
+    {"name":"Not found","request":{"method":"GET","url":"http://localhost:8081/api/students/999"}}
+  ]
+}

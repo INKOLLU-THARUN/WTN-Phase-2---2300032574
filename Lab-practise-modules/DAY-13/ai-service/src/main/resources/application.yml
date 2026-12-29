@@ -1,0 +1,34 @@
+server:
+  port: 8084
+
+spring:
+  application:
+    name: AI-SERVICE
+  ai:
+    openai:
+      api-key: ${OPENAI_API_KEY:mock-key-not-used}
+      chat:
+        options:
+          model: ${OPENAI_MODEL:gpt-4o-mini}
+
+app:
+  ai:
+    mode: ${AI_MODE:mock}
+  services:
+    timeout: 3s
+    student-url: http://STUDENT-SERVICE
+    course-url: http://COURSE-SERVICE
+
+eureka:
+  client:
+    service-url:
+      defaultZone: ${EUREKA_URL:http://localhost:8761/eureka/}
+    registry-fetch-interval-seconds: 5
+  instance:
+    prefer-ip-address: true
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

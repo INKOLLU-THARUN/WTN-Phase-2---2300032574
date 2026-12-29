@@ -1,0 +1,7 @@
+package com.wtn.day_1.model;
+
+public class Student {
+	private int stdid,stdmarks;
+	private String stdname,dept,email;
+	
+}

@@ -1,0 +1,20 @@
+{
+  "info":{"name":"Day 12 Kafka Event-Driven Microservices","schema":"https://schema.getpostman.com/json/collection/v2.1.0/collection.json"},
+  "item":[
+    {"name":"Create student","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"url":"http://localhost:8080/students","body":{"mode":"raw","raw":"{\n  \"name\":\"Asha Kumar\",\n  \"email\":\"asha@example.com\",\n  \"department\":\"CSE\",\n  \"age\":21\n}"}},"response":[]},
+    {"name":"Get all students","request":{"method":"GET","url":"http://localhost:8080/students"},"response":[]},
+    {"name":"Get student by ID","request":{"method":"GET","url":"http://localhost:8080/students/1"},"response":[]},
+    {"name":"Update student","request":{"method":"PUT","header":[{"key":"Content-Type","value":"application/json"}],"url":"http://localhost:8080/students/1","body":{"mode":"raw","raw":"{\n  \"name\":\"Asha Reddy\",\n  \"email\":\"asha.reddy@example.com\",\n  \"department\":\"CSE\",\n  \"age\":22\n}"}},"response":[]},
+    {"name":"Delete student","request":{"method":"DELETE","url":"http://localhost:8080/students/1"},"response":[]},
+    {"name":"Create course","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"url":"http://localhost:8080/courses","body":{"mode":"raw","raw":"{\n  \"courseName\":\"Advanced Java\",\n  \"description\":\"Spring Boot and microservices\",\n  \"duration\":40,\n  \"instructor\":\"Dr. Rao\"\n}"}},"response":[]},
+    {"name":"Get all courses","request":{"method":"GET","url":"http://localhost:8080/courses"},"response":[]},
+    {"name":"Get course by ID","request":{"method":"GET","url":"http://localhost:8080/courses/1"},"response":[]},
+    {"name":"Update course","request":{"method":"PUT","header":[{"key":"Content-Type","value":"application/json"}],"url":"http://localhost:8080/courses/1","body":{"mode":"raw","raw":"{\n  \"courseName\":\"Advanced Java\",\n  \"description\":\"Spring Boot, Kafka and microservices\",\n  \"duration\":45,\n  \"instructor\":\"Dr. Rao\"\n}"}},"response":[]},
+    {"name":"Delete course","request":{"method":"DELETE","url":"http://localhost:8080/courses/1"},"response":[]},
+    {"name":"Create enrollment","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"url":"http://localhost:8080/enrollments","body":{"mode":"raw","raw":"{\n  \"studentId\":1,\n  \"courseId\":1\n}"}},"response":[]},
+    {"name":"Get all enrollments","request":{"method":"GET","url":"http://localhost:8080/enrollments"},"response":[]},
+    {"name":"Get enrollment by ID","request":{"method":"GET","url":"http://localhost:8080/enrollments/1"},"response":[]},
+    {"name":"Delete enrollment","request":{"method":"DELETE","url":"http://localhost:8080/enrollments/1"},"response":[]},
+    {"name":"Invalid enrollment request","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"url":"http://localhost:8080/enrollments","body":{"mode":"raw","raw":"{\n  \"studentId\":999,\n  \"courseId\":999\n}"}},"response":[]}
+  ]
+}

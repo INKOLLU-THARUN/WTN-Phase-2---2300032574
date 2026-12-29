@@ -1,0 +1,89 @@
+@use '@angular/material' as mat;
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@include mat.core();
+
+:root {
+  --agri-forest: #245C38;
+  --agri-leaf: #78A85B;
+  --agri-cream: #F6F8F1;
+  --agri-gold: #E7B85B;
+  --agri-text: #25332A;
+}
+
+html, body {
+  min-height: 100%;
+  background-color: #F6F8F1;
+  color: #25332A;
+  font-family: 'Plus Jakarta Sans', 'Noto Sans', system-ui, -apple-system, sans-serif;
+  scroll-behavior: smooth;
+}
+
+/* Modern Minimal UI with subtle Glassmorphism & selective Spatial depth */
+.glass-nav {
+  background: rgba(252, 253, 249, 0.84);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-bottom: 1px solid rgba(36, 92, 56, 0.1);
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(120, 168, 91, 0.22);
+  box-shadow: 0 8px 30px rgba(36, 92, 56, 0.06);
+  border-radius: 1.25rem;
+}
+
+.spatial-card {
+  background: #ffffff;
+  border: 1px solid rgba(36, 92, 56, 0.1);
+  border-radius: 1.25rem;
+  box-shadow: 0 16px 36px -14px rgba(36, 92, 56, 0.14), 0 2px 6px rgba(37, 51, 42, 0.04);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.25s ease;
+}
+
+.spatial-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 24px 44px -14px rgba(36, 92, 56, 0.2), 0 6px 14px rgba(37, 51, 42, 0.06);
+}
+
+.spatial-hero-orb {
+  transform: perspective(900px) rotateY(-4deg) rotateX(2deg);
+  transition: transform 0.4s ease;
+}
+
+.spatial-hero-orb:hover {
+  transform: perspective(900px) rotateY(0deg) rotateX(0deg);
+}
+
+.btn-forest {
+  background-color: #245C38;
+  color: #ffffff;
+  border-radius: 0.75rem;
+  font-weight: 600;
+  transition: background-color 0.2s ease, transform 0.15s ease;
+}
+
+.btn-forest:hover {
+  background-color: #1A452A;
+}
+
+.btn-forest:active {
+  transform: scale(0.98);
+}
+
+.btn-harvest {
+  background-color: #E7B85B;
+  color: #25332A;
+  border-radius: 0.75rem;
+  font-weight: 600;
+}
+
+.btn-harvest:hover {
+  background-color: #dbb04f;
+}

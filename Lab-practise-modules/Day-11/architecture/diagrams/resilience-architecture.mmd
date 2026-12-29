@@ -1,0 +1,6 @@
+flowchart LR
+    Client --> Gateway[:8080]
+    Gateway --> Enroll[:8083 enrollment-service]
+    Enroll -->|CB + Retry| Student[:8081]
+    Enroll -->|CB + Retry| Course[:8082]
+    Enroll --> Eureka[:8761]

@@ -1,0 +1,249 @@
+{
+  "info": {
+    "name": "Day 10 API Gateway",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "gatewayUrl",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "studentId",
+      "value": "1"
+    },
+    {
+      "key": "courseId",
+      "value": "1"
+    },
+    {
+      "key": "enrollmentId",
+      "value": "1"
+    }
+  ],
+  "item": [
+    {
+      "name": "Create Student",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{gatewayUrl}}/students",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"studentName\":\"Aarav Sharma\",\"email\":\"aarav@example.com\",\"department\":\"CS\",\"marks\":88.5}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "var j = pm.response.json(); if (j.id) pm.collectionVariables.set('studentId', j.id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Get All Students",
+      "request": {
+        "method": "GET",
+        "url": "{{gatewayUrl}}/students"
+      }
+    },
+    {
+      "name": "Get Student by ID",
+      "request": {
+        "method": "GET",
+        "url": "{{gatewayUrl}}/students/{{studentId}}"
+      }
+    },
+    {
+      "name": "Update Student",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{gatewayUrl}}/students/{{studentId}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"studentName\":\"Aarav Updated\",\"email\":\"aarav@example.com\",\"department\":\"AI\",\"marks\":92.0}"
+        }
+      }
+    },
+    {
+      "name": "Delete Student",
+      "request": {
+        "method": "DELETE",
+        "url": "{{gatewayUrl}}/students/{{studentId}}"
+      }
+    },
+    {
+      "name": "Create Course",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{gatewayUrl}}/courses",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"courseName\":\"API Gateway Design\",\"courseCode\":\"CS601\",\"duration\":8,\"fees\":499.0}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "var j = pm.response.json(); if (j.id) pm.collectionVariables.set('courseId', j.id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Get All Courses",
+      "request": {
+        "method": "GET",
+        "url": "{{gatewayUrl}}/courses"
+      }
+    },
+    {
+      "name": "Get Course by ID",
+      "request": {
+        "method": "GET",
+        "url": "{{gatewayUrl}}/courses/{{courseId}}"
+      }
+    },
+    {
+      "name": "Update Course",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{gatewayUrl}}/courses/{{courseId}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"courseName\":\"Gateway Advanced\",\"courseCode\":\"CS601\",\"duration\":10,\"fees\":599.0}"
+        }
+      }
+    },
+    {
+      "name": "Delete Course",
+      "request": {
+        "method": "DELETE",
+        "url": "{{gatewayUrl}}/courses/{{courseId}}"
+      }
+    },
+    {
+      "name": "Create Enrollment",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{gatewayUrl}}/enrollments",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"studentId\":{{studentId}},\"courseId\":{{courseId}},\"enrollmentDate\":\"2026-12-27\",\"status\":\"ENROLLED\"}"
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "exec": [
+              "var j = pm.response.json(); if (j.id) pm.collectionVariables.set('enrollmentId', j.id);"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Get All Enrollments",
+      "request": {
+        "method": "GET",
+        "url": "{{gatewayUrl}}/enrollments"
+      }
+    },
+    {
+      "name": "Get Enrollment by ID",
+      "request": {
+        "method": "GET",
+        "url": "{{gatewayUrl}}/enrollments/{{enrollmentId}}"
+      }
+    },
+    {
+      "name": "Update Enrollment",
+      "request": {
+        "method": "PUT",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": "{{gatewayUrl}}/enrollments/{{enrollmentId}}",
+        "body": {
+          "mode": "raw",
+          "raw": "{\"studentId\":{{studentId}},\"courseId\":{{courseId}},\"enrollmentDate\":\"2026-12-27\",\"status\":\"COMPLETED\"}"
+        }
+      }
+    },
+    {
+      "name": "Delete Enrollment",
+      "request": {
+        "method": "DELETE",
+        "url": "{{gatewayUrl}}/enrollments/{{enrollmentId}}"
+      }
+    },
+    {
+      "name": "Invalid Route",
+      "request": {
+        "method": "GET",
+        "url": "{{gatewayUrl}}/unknown-route"
+      }
+    },
+    {
+      "name": "Invalid Student ID",
+      "request": {
+        "method": "GET",
+        "url": "{{gatewayUrl}}/students/99999"
+      }
+    },
+    {
+      "name": "Invalid Course ID",
+      "request": {
+        "method": "GET",
+        "url": "{{gatewayUrl}}/courses/99999"
+      }
+    },
+    {
+      "name": "Invalid Enrollment ID",
+      "request": {
+        "method": "GET",
+        "url": "{{gatewayUrl}}/enrollments/99999"
+      }
+    }
+  ]
+}

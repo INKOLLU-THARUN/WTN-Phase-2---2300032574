@@ -1,0 +1,37 @@
+package com.wtn.day_1.model;
+
+public class StudentModle {
+	static int stdid,stdmarks;
+	static String stdname,dept,email;
+	public static int getStdid() {
+		return stdid;
+	}
+	public static void setStdid(int stdid) {
+		StudentModel.stdid = stdid;
+	}
+	public static int getStdmarks() {
+		return stdmarks;
+	}
+	public static void setStdmarks(int stdmarks) {
+		StudentModel.stdmarks = stdmarks;
+	}
+	public static String getStdname() {
+		return stdname;
+	}
+	public static void setStdname(String stdname) {
+		StudentModel.stdname = stdname;
+	}
+	public static String getDept() {
+		return dept;
+	}
+	public static void setDept(String dept) {
+		StudentModel.dept = dept;
+	}
+	public static String getEmail() {
+		return email;
+	}
+	public static void setEmail(String email) {
+		StudentModel.email = email;
+	}
+	
+}

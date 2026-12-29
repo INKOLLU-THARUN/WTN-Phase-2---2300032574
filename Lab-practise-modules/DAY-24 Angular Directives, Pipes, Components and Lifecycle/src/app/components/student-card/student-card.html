@@ -1,0 +1,18 @@
+<article class="student-card" [ngStyle]="{ 'border-top-color': student.status === 'Active' ? '#22c55e' : student.status === 'Inactive' ? '#ef4444' : '#3b82f6' }">
+  <div class="card-heading">
+    <div>
+      <span class="student-id">ID {{ student.id }}</span>
+      <h3>{{ student.name }}</h3>
+    </div>
+    <span class="status-pill" [ngClass]="statusClass(student.status)">
+      {{ student.status }}
+    </span>
+  </div>
+
+  <p class="email">{{ student.email }}</p>
+  <dl>
+    <div><dt>Department</dt><dd>{{ student.department }}</dd></div>
+    <div><dt>Course</dt><dd>{{ student.course }}</dd></div>
+  </dl>
+  <button type="button" class="select-button" (click)="selectStudent()">Select Student</button>
+</article>

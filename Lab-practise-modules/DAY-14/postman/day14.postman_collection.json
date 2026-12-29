@@ -1,0 +1,15 @@
+{
+  "info":{"name":"Day 14 GenAI Evaluation","schema":"https://schema.getpostman.com/json/collection/v2.1.0/collection.json"},
+  "variable":[{"key":"gatewayUrl","value":"http://localhost:8080"},{"key":"serviceUrl","value":"http://localhost:8084"}],
+  "item":[
+    {"name":"Evaluate","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"url":"{{gatewayUrl}}/ai/evaluate","body":{"mode":"raw","raw":"{\"prompt\":\"Summarize Riya\",\"referenceAnswer\":\"Riya is strong in Mathematics\",\"actualResponse\":\"Riya performs strongly in Mathematics.\",\"criteria\":[\"clarity\",\"completeness\"]}"}}},
+    {"name":"Run Dataset","request":{"method":"POST","url":"{{gatewayUrl}}/ai/evaluation/run"}},
+    {"name":"Performance","request":{"method":"GET","url":"{{gatewayUrl}}/ai/evaluation/performance"}},
+    {"name":"History","request":{"method":"GET","url":"{{gatewayUrl}}/ai/evaluation/history"}},
+    {"name":"Prompt Test","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"url":"{{gatewayUrl}}/ai/evaluation/prompts/test","body":{"mode":"raw","raw":"{\"promptVersion\":\"v1\",\"prompt\":\"Explain Java\",\"testCases\":[{\"id\":\"T1\",\"category\":\"instruction\",\"prompt\":\"Explain Java\",\"referenceAnswer\":\"Java is a language\",\"actualResponse\":\"Java supports objects and the JVM.\",\"minimumScore\":50}]}"}}},
+    {"name":"Prompt Compare","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"url":"{{gatewayUrl}}/ai/evaluation/prompts/compare","body":{"mode":"raw","raw":"{\"versionA\":{\"promptVersion\":\"v1\",\"prompt\":\"Explain Java\",\"testCases\":[{\"id\":\"A\",\"prompt\":\"Explain Java\",\"referenceAnswer\":\"Java is a language\",\"actualResponse\":\"Java is an object-oriented language.\",\"minimumScore\":50}]},\"versionB\":{\"promptVersion\":\"v2\",\"prompt\":\"Explain Java clearly\",\"testCases\":[{\"id\":\"B\",\"prompt\":\"Explain Java clearly\",\"referenceAnswer\":\"Java is a language\",\"actualResponse\":\"Java is an object-oriented programming language with a virtual machine.\",\"minimumScore\":50}]}}"}}},
+    {"name":"Mock Generate","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"url":"{{gatewayUrl}}/ai/generate","body":{"mode":"raw","raw":"{\"prompt\":\"Create a Java roadmap\"}"}},
+    {"name":"Health","request":{"method":"GET","url":"{{serviceUrl}}/actuator/health"}},
+    {"name":"Metrics","request":{"method":"GET","url":"{{serviceUrl}}/actuator/metrics"}}
+  ]
+}

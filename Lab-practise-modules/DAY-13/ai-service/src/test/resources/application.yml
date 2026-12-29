@@ -1,0 +1,15 @@
+app:
+  ai:
+    mode: mock
+  services:
+    student-url: http://STUDENT-SERVICE
+    course-url: http://COURSE-SERVICE
+
+spring:
+  ai:
+    openai:
+      api-key: mock-key-not-used
+
+eureka:
+  client:
+    enabled: false

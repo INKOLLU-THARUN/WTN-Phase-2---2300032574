@@ -1,0 +1,14 @@
+sequenceDiagram
+    participant Client
+    participant ES as ENROLLMENT-SERVICE
+    participant LB as Spring Cloud LoadBalancer
+    participant EU as Eureka Server (:8761)
+    participant SS as STUDENT-SERVICE
+
+    Client->>ES: POST /enrollments
+    ES->>LB: GET http://STUDENT-SERVICE/students/{id}
+    LB->>EU: Resolve STUDENT-SERVICE
+    EU-->>LB: Instance 127.0.0.1:8081
+    LB->>SS: GET /students/{id}
+    SS-->>ES: 200 OK
+    ES-->>Client: 201 Created

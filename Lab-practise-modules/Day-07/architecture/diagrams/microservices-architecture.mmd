@@ -1,0 +1,17 @@
+flowchart TB
+    Client[Client / Web / Mobile / Postman] -->|HTTP :8080| Gateway[API Gateway]
+    Gateway -.->|Lookup| Discovery[Service Discovery :8761]
+    Gateway --> StudentSvc[Student Service :8081]
+    Gateway --> CourseSvc[Course Service :8082]
+    Gateway --> EnrollSvc[Enrollment Service :8083]
+
+    StudentSvc -.->|Register| Discovery
+    CourseSvc -.->|Register| Discovery
+    EnrollSvc -.->|Register| Discovery
+
+    EnrollSvc -->|Validate Student| StudentSvc
+    EnrollSvc -->|Validate Course| CourseSvc
+
+    StudentSvc --> StudentDB[(student_db)]
+    CourseSvc --> CourseDB[(course_db)]
+    EnrollSvc --> EnrollDB[(enrollment_db)]

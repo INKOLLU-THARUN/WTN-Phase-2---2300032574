@@ -1,0 +1,21 @@
+<mat-sidenav-container class="app-shell">
+  <mat-sidenav #drawer mode="side" [opened]="(isHandset$ | async) === false" [fixedInViewport]="true" class="sidenav">
+    <div class="brand"><mat-icon>school</mat-icon><span>SMS</span></div>
+    <mat-nav-list>
+      <a mat-list-item routerLink="/home" routerLinkActive="active"><mat-icon>dashboard</mat-icon><span>Dashboard</span></a>
+      <a mat-list-item routerLink="/students" routerLinkActive="active"><mat-icon>groups</mat-icon><span>Students</span></a>
+      <a mat-list-item routerLink="/add-student" routerLinkActive="active"><mat-icon>person_add</mat-icon><span>Add Student</span></a>
+      <a mat-list-item routerLink="/reactive-form" routerLinkActive="active"><mat-icon>assignment</mat-icon><span>Reactive Form</span></a>
+      <a mat-list-item routerLink="/about" routerLinkActive="active"><mat-icon>info</mat-icon><span>About</span></a>
+    </mat-nav-list>
+  </mat-sidenav>
+  <mat-sidenav-content>
+    <mat-toolbar color="primary" class="toolbar">
+      <button matIconButton *ngIf="isHandset$ | async" (click)="drawer.toggle()" aria-label="Open navigation"><mat-icon>menu</mat-icon></button>
+      <span class="toolbar-title">{{ title }}</span>
+      <span class="spacer"></span>
+      <a matButton="tonal" routerLink="/add-student"><mat-icon>person_add</mat-icon> Register Student</a>
+    </mat-toolbar>
+    <main class="main-content"><router-outlet /></main>
+  </mat-sidenav-content>
+</mat-sidenav-container>
