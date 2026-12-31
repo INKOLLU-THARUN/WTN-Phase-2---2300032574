@@ -19,6 +19,26 @@
 - Improved fault isolation and resilience
 - Freedom to evolve each service's internals independently
 
+## Loose Coupling and Service Independence
+Loose coupling means that services expose stable business contracts instead of sharing classes or database schemas. In this system, the Enrollment Service sends HTTP requests to the Student and Course services rather than joining their tables. Each service can be built, tested, deployed, and scaled independently.
+
+## Communication Styles
+- **Synchronous REST communication** is used when the caller needs an immediate result, such as validating a student and course before creating an enrollment.
+- **Asynchronous messaging** is used for decoupled notifications, such as publishing an enrollment-created event. The caller does not wait for downstream processing.
+- REST is useful for CRUD operations and resource lookup, but distributed calls need timeouts, bounded retries, and circuit breakers.
+
+## Runtime Infrastructure
+- **Database per service**: each service owns and controls its persistence model. Direct cross-service database access is prohibited.
+- **Service discovery**: services register themselves and resolve current instance locations dynamically instead of using fixed hostnames.
+- **API Gateway**: provides one external entry point, routes requests, and centralizes concerns such as authentication, CORS, rate limiting, and logging.
+- **Load balancing**: traffic is distributed across healthy service instances so one instance is not overloaded.
+- **Fault tolerance**: timeouts, retries, circuit breakers, fallbacks, bulkheads, and health checks limit the effect of partial failures.
+- **Independent deployment**: a service can be released without rebuilding or redeploying unrelated services, provided its API contract remains compatible.
+- **Scalability**: only the services with high demand need additional instances.
+
+## Practical Real-World Example
+A university enrollment portal can route requests through a gateway. The Student Service verifies identity, the Course Service verifies capacity and course details, and the Enrollment Service persists the relationship. A course-catalog search may scale separately from student registration, while both continue to use independent databases.
+
 ## Key Challenges
 - Distributed system complexity (network latency, partial failures)
 - Data consistency across separate databases (eventual consistency)

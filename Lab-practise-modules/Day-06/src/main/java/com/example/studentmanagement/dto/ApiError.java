@@ -19,7 +19,7 @@ public class ApiError {
     @Schema(description = "Timestamp when the error occurred", example = "2026-12-27T19:15:00")
     private LocalDateTime timestamp;
 
-    @Schema(description = "List of validation or field-level error details", example = "["Email must be valid"]")
+    @Schema(description = "List of validation or field-level error details", example = "[\"Email must be valid\"]")
     private List<String> details;
 
     public ApiError() {

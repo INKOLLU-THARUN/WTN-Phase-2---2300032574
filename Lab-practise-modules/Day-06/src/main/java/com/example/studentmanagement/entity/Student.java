@@ -26,19 +26,19 @@ public class Student {
 
     @NotBlank(message = "Student name is required")
     @Size(min = 2, max = 100, message = "Student name must be between 2 and 100 characters")
-    @Column(nullable = false)
+    @Column(nullable = false, length = 100)
     @Schema(description = "Full name of the student", example = "Aarav Sharma", requiredMode = Schema.RequiredMode.REQUIRED)
     private String studentName;
 
     @NotBlank(message = "Department is required")
     @Size(min = 2, max = 50, message = "Department must be between 2 and 50 characters")
-    @Column(nullable = false)
+    @Column(nullable = false, length = 50)
     @Schema(description = "Academic department of the student", example = "Computer Science", requiredMode = Schema.RequiredMode.REQUIRED)
     private String department;
 
     @NotBlank(message = "Email is required")
     @Email(message = "Email must be valid")
-    @Column(nullable = false, unique = true)
+    @Column(nullable = false, unique = true, length = 254)
     @Schema(description = "Unique email address of the student", example = "aarav.sharma@example.com", requiredMode = Schema.RequiredMode.REQUIRED)
     private String email;
 

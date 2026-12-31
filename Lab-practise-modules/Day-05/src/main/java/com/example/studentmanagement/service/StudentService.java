@@ -30,7 +30,7 @@ public class StudentService {
     }
 
     public Student createStudent(Student student) {
-        if (studentRepository.existsByEmail(student.getEmail())) {
+        if (studentRepository.existsByEmailIgnoreCase(student.getEmail())) {
             throw new DuplicateStudentException(student.getEmail());
         }
         return studentRepository.save(student);
@@ -41,7 +41,7 @@ public class StudentService {
                 .orElseThrow(() -> new StudentNotFoundException(id));
 
         if (!existing.getEmail().equalsIgnoreCase(updatedStudent.getEmail())
-                && studentRepository.existsByEmail(updatedStudent.getEmail())) {
+                && studentRepository.existsByEmailIgnoreCase(updatedStudent.getEmail())) {
             throw new DuplicateStudentException(updatedStudent.getEmail());
         }
 

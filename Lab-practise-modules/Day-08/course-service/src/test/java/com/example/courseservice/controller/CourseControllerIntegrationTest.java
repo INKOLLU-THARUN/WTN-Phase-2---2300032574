@@ -26,7 +26,7 @@ class CourseControllerIntegrationTest {
 
     @Test
     void createAndFetchCourse() throws Exception {
-        Course c = new Course(null, "Spring Boot", "CS301", 8, 499.0);
+        Course c = new Course(null, "Spring Boot", "CS301", "Backend development", 8, "Computer Science");
         mockMvc.perform(post("/courses")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(c)))

@@ -50,7 +50,7 @@ public class StudentController {
                             array = @ArraySchema(schema = @Schema(implementation = Student.class)),
                             examples = @ExampleObject(
                                     name = "Student List Example",
-                                    value = "[{"id":1,"studentName":"Aarav Sharma","department":"Computer Science","email":"aarav.sharma@example.com","marks":88.5}]"
+                                    value = "[{\"id\":1,\"studentName\":\"Aarav Sharma\",\"department\":\"Computer Science\",\"email\":\"aarav.sharma@example.com\",\"marks\":88.5}]"
                             )
                     )
             )
@@ -73,7 +73,7 @@ public class StudentController {
                             schema = @Schema(implementation = Student.class),
                             examples = @ExampleObject(
                                     name = "Student Example",
-                                    value = "{"id":1,"studentName":"Aarav Sharma","department":"Computer Science","email":"aarav.sharma@example.com","marks":88.5}"
+                                    value = "{\"id\":1,\"studentName\":\"Aarav Sharma\",\"department\":\"Computer Science\",\"email\":\"aarav.sharma@example.com\",\"marks\":88.5}"
                             )
                     )
             ),
@@ -85,8 +85,16 @@ public class StudentController {
                             schema = @Schema(implementation = ApiError.class),
                             examples = @ExampleObject(
                                     name = "Not Found Example",
-                                    value = "{"status":404,"error":"Not Found","message":"Student not found with id: 99","timestamp":"2026-12-27T19:15:00","details":[]}"
+                                    value = "{\"status\":404,\"error\":\"Not Found\",\"message\":\"Student not found with id: 99\",\"timestamp\":\"2026-12-27T19:15:00\",\"details\":[]}"
                             )
+                    )
+            ),
+            @ApiResponse(
+                    responseCode = "400",
+                    description = "The student ID is not a valid number",
+                    content = @Content(
+                            mediaType = "application/json",
+                            schema = @Schema(implementation = ApiError.class)
                     )
             )
     })
@@ -109,7 +117,7 @@ public class StudentController {
                     schema = @Schema(implementation = Student.class),
                     examples = @ExampleObject(
                             name = "Create Student Example",
-                            value = "{"studentName":"Karthik Iyer","department":"Mechanical","email":"karthik.iyer@example.com","marks":84.5}"
+                            value = "{\"studentName\":\"Rahul Sharma\",\"department\":\"Computer Science\",\"email\":\"rahul@gmail.com\",\"marks\":85}"
                     )
             )
     )
@@ -157,7 +165,7 @@ public class StudentController {
                     schema = @Schema(implementation = Student.class),
                     examples = @ExampleObject(
                             name = "Update Student Example",
-                            value = "{"studentName":"Karthik Iyer","department":"AI and Data Science","email":"karthik.iyer@example.com","marks":92.0}"
+                            value = "{\"studentName\":\"Rahul Sharma\",\"department\":\"Computer Science\",\"email\":\"rahul@gmail.com\",\"marks\":85}"
                     )
             )
     )
@@ -193,6 +201,14 @@ public class StudentController {
                             mediaType = "application/json",
                             schema = @Schema(implementation = ApiError.class)
                     )
+            ),
+            @ApiResponse(
+                    responseCode = "400",
+                    description = "The student ID is not a valid number or the request body is invalid",
+                    content = @Content(
+                            mediaType = "application/json",
+                            schema = @Schema(implementation = ApiError.class)
+                    )
             )
     })
     public ResponseEntity<Student> updateStudent(
@@ -212,6 +228,14 @@ public class StudentController {
             @ApiResponse(
                     responseCode = "404",
                     description = "Student not found with the specified ID",
+                    content = @Content(
+                            mediaType = "application/json",
+                            schema = @Schema(implementation = ApiError.class)
+                    )
+            ),
+            @ApiResponse(
+                    responseCode = "400",
+                    description = "The student ID is not a valid number",
                     content = @Content(
                             mediaType = "application/json",
                             schema = @Schema(implementation = ApiError.class)

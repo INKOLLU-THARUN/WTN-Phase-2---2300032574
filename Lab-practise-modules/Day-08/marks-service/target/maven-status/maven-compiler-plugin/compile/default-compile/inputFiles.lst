@@ -1,0 +1,10 @@
+E:\WTN-FullStack-Practice-2300032574\Lab-practise-modules\Day-08\marks-service\src\main\java\com\example\marksservice\config\OpenApiConfig.java
+E:\WTN-FullStack-Practice-2300032574\Lab-practise-modules\Day-08\marks-service\src\main\java\com\example\marksservice\controller\MarksController.java
+E:\WTN-FullStack-Practice-2300032574\Lab-practise-modules\Day-08\marks-service\src\main\java\com\example\marksservice\dto\ApiError.java
+E:\WTN-FullStack-Practice-2300032574\Lab-practise-modules\Day-08\marks-service\src\main\java\com\example\marksservice\entity\Marks.java
+E:\WTN-FullStack-Practice-2300032574\Lab-practise-modules\Day-08\marks-service\src\main\java\com\example\marksservice\exception\GlobalExceptionHandler.java
+E:\WTN-FullStack-Practice-2300032574\Lab-practise-modules\Day-08\marks-service\src\main\java\com\example\marksservice\exception\InvalidMarksException.java
+E:\WTN-FullStack-Practice-2300032574\Lab-practise-modules\Day-08\marks-service\src\main\java\com\example\marksservice\exception\MarksNotFoundException.java
+E:\WTN-FullStack-Practice-2300032574\Lab-practise-modules\Day-08\marks-service\src\main\java\com\example\marksservice\MarksServiceApplication.java
+E:\WTN-FullStack-Practice-2300032574\Lab-practise-modules\Day-08\marks-service\src\main\java\com\example\marksservice\repository\MarksRepository.java
+E:\WTN-FullStack-Practice-2300032574\Lab-practise-modules\Day-08\marks-service\src\main\java\com\example\marksservice\service\MarksService.java

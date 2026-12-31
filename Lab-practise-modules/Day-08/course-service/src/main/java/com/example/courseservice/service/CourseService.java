@@ -43,8 +43,9 @@ public class CourseService {
         }
         existing.setCourseName(updated.getCourseName());
         existing.setCourseCode(updated.getCourseCode());
+        existing.setDescription(updated.getDescription());
         existing.setDuration(updated.getDuration());
-        existing.setFees(updated.getFees());
+        existing.setDepartment(updated.getDepartment());
         return courseRepository.save(existing);
     }
 

@@ -28,7 +28,7 @@ class StudentServiceTest {
     @Test
     void getAllStudents_returnsList() {
         when(studentRepository.findAll()).thenReturn(List.of(
-                new Student(1L, "Aarav", "aarav@example.com", "CS", 88.0)
+                new Student(1L, "Aarav", "aarav@example.com", "CS", 21, "9876543210")
         ));
         assertEquals(1, studentService.getAllStudents().size());
         verify(studentRepository).findAll();

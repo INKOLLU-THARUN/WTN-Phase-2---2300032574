@@ -1,27 +1,31 @@
-# Day 6: API Documentation using OpenAPI and Swagger — Student Management System
+# Day 6: Student Management API with OpenAPI and Swagger
 
-## 1. Project Overview
-This project implements Day 6 of the 25-day Student Management System series. It integrates **Springdoc OpenAPI 2.8.6** with **Spring Boot 3.4.5** to generate interactive **Swagger UI** documentation and **OpenAPI 3** JSON specifications for all Student CRUD endpoints.
+## Project overview
 
-## 2. Day 6 Learning Objectives
-- Understand OpenAPI 3 specification vs. Swagger UI.
-- Integrate `springdoc-openapi-starter-webmvc-ui` into Spring Boot 3.4.5.
-- Configure global API metadata via `OpenApiConfig`.
-- Document endpoints, parameters, request/response schemas, HTTP status codes, and examples.
-- Test CRUD endpoints interactively through Swagger UI.
+This Spring Boot application provides a documented REST API for creating, viewing, updating, and deleting student records. Springdoc generates an OpenAPI 3 specification, and Swagger UI provides an interactive interface for exploring and calling the API.
 
-## 3. Technologies Used
+## Day-6 learning objectives
+
+- Describe REST endpoints with the OpenAPI 3 specification.
+- Configure API-level metadata and endpoint/model descriptions.
+- Document successful and error responses, parameters, request bodies, and examples.
+- Use Swagger UI's **Try it out** feature to call a running API.
+- Validate API requests and return consistent error responses.
+
+## Technologies and requirements
+
 - Java 17
+- Maven 3.6.3 or later
 - Spring Boot 3.4.5
-- Maven
-- Spring Web, Spring Data JPA, Spring Validation
-- H2 In-Memory Database
-- Springdoc OpenAPI (`2.8.6`) & Swagger UI
-- Spring Boot Starter Test
+- Spring Web, Spring Data JPA, and Spring Validation
+- H2 in-memory database
+- Springdoc OpenAPI 2.8.6 and Swagger UI
+- Spring Boot Starter Test (JUnit 5, Spring Test, and MockMvc)
 
-## 4. Complete Folder Structure
+## Project structure
+
 ```text
-Day-06-OpenAPI-Swagger/
+Day-06/
 ├── pom.xml
 ├── README.md
 └── src/
@@ -30,89 +34,113 @@ Day-06-OpenAPI-Swagger/
     │   │   ├── StudentManagementApplication.java
     │   │   ├── config/OpenApiConfig.java
     │   │   ├── controller/StudentController.java
+    │   │   ├── dto/ApiError.java
     │   │   ├── entity/Student.java
+    │   │   ├── exception/
+    │   │   │   ├── DuplicateStudentException.java
+    │   │   │   ├── GlobalExceptionHandler.java
+    │   │   │   └── StudentNotFoundException.java
     │   │   ├── repository/StudentRepository.java
-    │   │   ├── service/StudentService.java
-    │   │   ├── exception/StudentNotFoundException.java
-    │   │   ├── exception/DuplicateStudentException.java
-    │   │   ├── exception/GlobalExceptionHandler.java
-    │   │   └── dto/ApiError.java
+    │   │   └── service/StudentService.java
     │   └── resources/application.properties
-    └── test/
-        └── java/com/example/studentmanagement/
-            └── StudentManagementApplicationTests.java
+    └── test/java/com/example/studentmanagement/
+        └── StudentManagementApplicationTests.java
 ```
 
-## 5. Maven Dependency Explanation
-`org.springdoc:springdoc-openapi-starter-webmvc-ui:2.8.6` auto-configures OpenAPI 3 documentation generation and embeds Swagger UI for Spring Boot 3.4.x / Spring WebMVC applications.
+The current workspace directory is named `Day-06`; the Maven project display name is `Day-06-OpenAPI-Swagger`.
 
-## 6. Importing into Eclipse, IntelliJ IDEA, or STS
-- **IntelliJ IDEA**: `File -> Open` -> select `Day-06-OpenAPI-Swagger/pom.xml` -> `Open as Project`.
-- **Eclipse / STS**: `File -> Import -> Maven -> Existing Maven Projects` -> select `Day-06-OpenAPI-Swagger`.
+## Maven dependencies
 
-## 7. Running the Application
-```bash
+The `pom.xml` uses Spring Boot's 3.4.5 dependency management and targets Java 17. It includes:
+
+- `spring-boot-starter-web` for REST and Spring MVC.
+- `spring-boot-starter-data-jpa` for persistence through Spring Data JPA.
+- `spring-boot-starter-validation` for request bean validation.
+- `springdoc-openapi-starter-webmvc-ui` 2.8.6 for OpenAPI generation and Swagger UI.
+- H2 with runtime scope for the in-memory database.
+- `spring-boot-starter-test` with test scope for context and API tests.
+
+## Import into an IDE
+
+- **IntelliJ IDEA:** Open the workspace folder or `pom.xml`, then allow Maven to load the project.
+- **Eclipse / Spring Tool Suite:** Choose **File → Import → Maven → Existing Maven Projects**, then select the workspace folder.
+
+Confirm the IDE project SDK and Maven runner use Java 17.
+
+## Run and test
+
+From this project directory:
+
+```powershell
+mvn clean
+mvn compile
+mvn test
 mvn spring-boot:run
 ```
-Run tests with:
-```bash
-mvn test
-```
 
-## 8. Swagger UI URL
-`http://localhost:8080/swagger-ui/index.html`
+The server listens on port `8080`. Keep the terminal running while using Swagger UI. Stop it with `Ctrl+C`.
 
-## 9. OpenAPI JSON URL
-`http://localhost:8080/v3/api-docs`
+## API documentation and database URLs
 
-## 10. Testing Each API in Swagger UI
-1. Open `http://localhost:8080/swagger-ui/index.html`.
-2. Expand **Student Management**.
-3. Click an endpoint (`POST /students`, `GET /students`, `GET /students/{id}`, `PUT /students/{id}`, `DELETE /students/{id}`).
-4. Click **Try it out**, edit parameters/body, and click **Execute**.
+- Swagger UI: <http://localhost:8080/swagger-ui/index.html>
+- OpenAPI JSON: <http://localhost:8080/v3/api-docs>
+- H2 Console: <http://localhost:8080/h2-console>
+- H2 JDBC URL: `jdbc:h2:mem:studentdb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE`
+- H2 username: `sa`
+- H2 password: (blank)
 
-## 11. Sample JSON Request and Response
-**Request (`POST /students`):**
+The H2 database is in memory and is recreated when the application starts; records do not persist across application restarts. The H2 Console JDBC URL must match the configured datasource URL above.
+
+## Student CRUD endpoints
+
+| Method | Endpoint | Success response | Description |
+|---|---|---:|---|
+| GET | `/students` | 200 | Retrieve all students |
+| GET | `/students/{id}` | 200 | Retrieve one student |
+| POST | `/students` | 201 | Create a student |
+| PUT | `/students/{id}` | 200 | Replace a student's editable details |
+| DELETE | `/students/{id}` | 204 | Delete a student |
+
+Request validation failures return `400`; missing students return `404`; duplicate email addresses return `409`. Invalid non-numeric IDs return `400`.
+
+### Create student
+
+In Swagger UI, expand **Student Management → POST /students → Try it out** and submit:
+
 ```json
 {
-  "studentName": "Karthik Iyer",
-  "department": "Mechanical",
-  "email": "karthik.iyer@example.com",
-  "marks": 84.5
-}
-```
-**Response (`201 Created`):**
-```json
-{
-  "id": 1,
-  "studentName": "Karthik Iyer",
-  "department": "Mechanical",
-  "email": "karthik.iyer@example.com",
-  "marks": 84.5
+  "studentName": "Rahul Sharma",
+  "department": "Computer Science",
+  "email": "rahul@gmail.com",
+  "marks": 85
 }
 ```
 
-## 12. Important OpenAPI Annotations
-- `@Tag`: Groups endpoints in Swagger UI.
-- `@Operation`: Adds summary and description for an endpoint.
-- `@ApiResponses` / `@ApiResponse`: Documents HTTP status codes and payloads.
-- `@Parameter`: Documents path/query parameters.
-- `@Schema`: Documents model classes and fields.
-- `@ExampleObject`: Provides realistic JSON request/response examples.
+The response is `201 Created` with the generated `id` and the student details. Use that ID to try `GET /students/{id}`, then submit an updated request body to `PUT /students/{id}`. Finally call `DELETE /students/{id}` and confirm the record is gone by retrieving it again (which returns `404`). `GET /students` lists all current records.
 
-## 13. Difference Between Swagger and OpenAPI
-- **OpenAPI** is the vendor-neutral specification describing REST APIs in JSON/YAML.
-- **Swagger** is the tooling ecosystem (such as Swagger UI) that renders and lets you interact with an OpenAPI specification.
+The ID is generated by the database and should be omitted from create/update request bodies. Student names and departments must be nonblank, email must be valid and unique, and marks must be between 0 and 100 inclusive.
 
-## 14. Expected Results
-- Application starts on port `8080` with H2 in-memory database.
-- Swagger UI displays all 5 CRUD operations with examples and error schemas.
-- `/v3/api-docs` returns valid OpenAPI 3 JSON.
+## OpenAPI documentation in the code
 
-## 15. Day 6 Completion Checklist
-- [x] `springdoc-openapi-starter-webmvc-ui` added to `pom.xml`
-- [x] `OpenApiConfig` configured with metadata
-- [x] All CRUD endpoints annotated with OpenAPI annotations
-- [x] `Student` and `ApiError` models documented with `@Schema`
-- [x] Swagger UI & OpenAPI JSON URLs configured
-- [x] Application context and MockMvc tests added
+- `@Tag` groups the student endpoints in Swagger UI.
+- `@Operation` supplies each operation's summary and description.
+- `@ApiResponse` and `@ApiResponses` describe status codes, response schemas, and examples.
+- `@Parameter` describes path IDs and their expected values.
+- `@Schema` documents the Student and ApiError model fields.
+- `@ExampleObject` supplies sample request and response payloads.
+- `OpenApiConfig` provides the API title, description, version, contact, and license.
+
+**OpenAPI** is the language-neutral API description specification. **Swagger** is a collection of tools that use OpenAPI descriptions; Swagger UI renders this API description and lets users send requests to the running service.
+
+## Expected results and completion checklist
+
+- Application context starts using Java 17, Spring Boot 3.4.5, and H2.
+- H2 creates the `students` table from the JPA entity.
+- Swagger UI lists all five CRUD operations and exposes Try it out.
+- `/v3/api-docs` returns the API metadata, operations, examples, and model schemas.
+- Automated tests cover context startup, documentation access, CRUD behavior, validation, duplicate email, and invalid/missing IDs.
+
+- [x] Student CRUD endpoints use controller → service → repository → database layering.
+- [x] OpenAPI metadata, endpoint docs, examples, and Student/ApiError schemas are configured.
+- [x] H2 in-memory datasource and console settings are configured.
+- [x] Automated API and OpenAPI tests are included.

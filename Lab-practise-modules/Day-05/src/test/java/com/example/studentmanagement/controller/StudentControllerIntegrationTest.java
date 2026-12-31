@@ -81,7 +81,7 @@ class StudentControllerIntegrationTest {
                         .content(objectMapper.writeValueAsString(invalid)))
                 .andExpect(status().isBadRequest())
                 .andExpect(jsonPath("$.status", is(400)))
-                .andExpect(jsonPath("$.details", hasSize(4)));
+                .andExpect(jsonPath("$.details", hasSize(6)));
     }
 
     @Test
@@ -118,5 +118,34 @@ class StudentControllerIntegrationTest {
                         .content(objectMapper.writeValueAsString(duplicate)))
                 .andExpect(status().isConflict())
                 .andExpect(jsonPath("$.status", is(409)));
+    }
+
+    @Test
+    void createStudent_withEmailDifferentOnlyByCase_shouldReturn409Conflict() throws Exception {
+        Student duplicate = new Student(null, "Other Name", "ECE", "ANANYA@EXAMPLE.COM", 79.0);
+
+        mockMvc.perform(post("/students")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(duplicate)))
+                .andExpect(status().isConflict())
+                .andExpect(jsonPath("$.status", is(409)));
+    }
+
+    @Test
+    void updateStudent_whenMissing_shouldReturn404NotFound() throws Exception {
+        Student updated = new Student(null, "Missing Student", "AI", "missing@example.com", 85.0);
+
+        mockMvc.perform(put("/students/{id}", 99999L)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(objectMapper.writeValueAsString(updated)))
+                .andExpect(status().isNotFound())
+                .andExpect(jsonPath("$.status", is(404)));
+    }
+
+    @Test
+    void deleteStudent_whenMissing_shouldReturn404NotFound() throws Exception {
+        mockMvc.perform(delete("/students/{id}", 99999L))
+                .andExpect(status().isNotFound())
+                .andExpect(jsonPath("$.status", is(404)));
     }
 }

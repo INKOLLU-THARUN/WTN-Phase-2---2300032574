@@ -75,7 +75,7 @@ class StudentServiceTest {
         Student newStudent = new Student(null, "Rohan Verma", "IT", "rohan@example.com", 81.0);
         Student savedStudent = new Student(3L, "Rohan Verma", "IT", "rohan@example.com", 81.0);
 
-        when(studentRepository.existsByEmail("rohan@example.com")).thenReturn(false);
+        when(studentRepository.existsByEmailIgnoreCase("rohan@example.com")).thenReturn(false);
         when(studentRepository.save(newStudent)).thenReturn(savedStudent);
 
         Student result = studentService.createStudent(newStudent);
@@ -83,17 +83,17 @@ class StudentServiceTest {
         assertNotNull(result.getId());
         assertEquals(3L, result.getId());
         assertEquals("Rohan Verma", result.getStudentName());
-        verify(studentRepository, times(1)).existsByEmail("rohan@example.com");
+        verify(studentRepository, times(1)).existsByEmailIgnoreCase("rohan@example.com");
         verify(studentRepository, times(1)).save(newStudent);
     }
 
     @Test
     void createStudent_shouldThrowExceptionWhenEmailExists() {
         Student duplicate = new Student(null, "Duplicate", "CS", "aarav@example.com", 75.0);
-        when(studentRepository.existsByEmail("aarav@example.com")).thenReturn(true);
+        when(studentRepository.existsByEmailIgnoreCase("aarav@example.com")).thenReturn(true);
 
         assertThrows(DuplicateStudentException.class, () -> studentService.createStudent(duplicate));
-        verify(studentRepository, times(1)).existsByEmail("aarav@example.com");
+        verify(studentRepository, times(1)).existsByEmailIgnoreCase("aarav@example.com");
         verify(studentRepository, never()).save(any());
     }
 
@@ -113,6 +113,28 @@ class StudentServiceTest {
     }
 
     @Test
+    void updateStudent_shouldThrowExceptionWhenEmailBelongsToAnotherStudent() {
+        Student other = new Student(2L, "Diya Nair", "ECE", "diya@example.com", 92.0);
+        Student updatedPayload = new Student(null, "Aarav Updated", "AI", "DIYA@example.com", 95.0);
+        when(studentRepository.findById(1L)).thenReturn(Optional.of(sampleStudent));
+        when(studentRepository.existsByEmailIgnoreCase("DIYA@example.com")).thenReturn(true);
+
+        assertThrows(DuplicateStudentException.class,
+                () -> studentService.updateStudent(1L, updatedPayload));
+        verify(studentRepository, never()).save(any());
+    }
+
+    @Test
+    void updateStudent_shouldThrowExceptionWhenStudentIsMissing() {
+        Student updatedPayload = new Student(null, "Aarav Updated", "AI", "aarav@example.com", 95.0);
+        when(studentRepository.findById(99L)).thenReturn(Optional.empty());
+
+        assertThrows(StudentNotFoundException.class,
+                () -> studentService.updateStudent(99L, updatedPayload));
+        verify(studentRepository, never()).save(any());
+    }
+
+    @Test
     void deleteStudent_shouldDeleteExistingStudent() {
         when(studentRepository.findById(1L)).thenReturn(Optional.of(sampleStudent));
 
@@ -120,5 +142,13 @@ class StudentServiceTest {
 
         verify(studentRepository, times(1)).findById(1L);
         verify(studentRepository, times(1)).delete(sampleStudent);
+    }
+
+    @Test
+    void deleteStudent_shouldThrowExceptionWhenStudentIsMissing() {
+        when(studentRepository.findById(99L)).thenReturn(Optional.empty());
+
+        assertThrows(StudentNotFoundException.class, () -> studentService.deleteStudent(99L));
+        verify(studentRepository, never()).delete(any());
     }
 }

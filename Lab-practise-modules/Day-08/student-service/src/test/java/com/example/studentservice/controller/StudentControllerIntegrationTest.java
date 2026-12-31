@@ -26,7 +26,7 @@ class StudentControllerIntegrationTest {
 
     @Test
     void createAndFetchStudent() throws Exception {
-        Student s = new Student(null, "Aarav", "aarav@example.com", "CS", 88.0);
+        Student s = new Student(null, "Aarav", "aarav@example.com", "CS", 21, "9876543210");
         mockMvc.perform(post("/students")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(s)))
@@ -38,7 +38,7 @@ class StudentControllerIntegrationTest {
 
     @Test
     void invalidStudentReturns400() throws Exception {
-        Student bad = new Student(null, "", "bad-email", "", 150.0);
+        Student bad = new Student(null, "", "bad-email", "", 0, null);
         mockMvc.perform(post("/students")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(objectMapper.writeValueAsString(bad)))

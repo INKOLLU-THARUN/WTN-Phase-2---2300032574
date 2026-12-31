@@ -27,3 +27,9 @@ Each microservice owns its private database schema. No service queries another s
   - `course_id` (BIGINT, NOT NULL — logical reference to Course Service)
   - `status` (VARCHAR: `ENROLLED`, `COMPLETED`, `DROPPED`)
   - `enrolled_at` (TIMESTAMP)
+
+## Monolith Versus Future Microservices
+The current baseline uses one shared H2 database and one `students` table. The microservice design deliberately separates logical databases so each future service owns its schema and no service reads or writes another service's tables.
+
+## Cross-Service References
+`student_id` and `course_id` in `enrollment_db` are logical references, not foreign keys into external databases. The Enrollment Service validates them through service APIs or a message-driven reconciliation process. Distributed transactions are avoided; compensation or eventual consistency is required if cross-service operations fail.

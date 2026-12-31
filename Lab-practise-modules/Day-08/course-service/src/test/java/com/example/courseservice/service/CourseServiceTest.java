@@ -28,7 +28,7 @@ class CourseServiceTest {
     @Test
     void getAllCourses_returnsList() {
         when(courseRepository.findAll()).thenReturn(List.of(
-                new Course(1L, "Spring Boot", "CS301", 8, 499.0)
+                new Course(1L, "Spring Boot", "CS301", "Backend development", 8, "Computer Science")
         ));
         assertEquals(1, courseService.getAllCourses().size());
         verify(courseRepository).findAll();

@@ -41,10 +41,11 @@ public class StudentService {
                 && studentRepository.existsByEmail(updated.getEmail())) {
             throw new DuplicateStudentException(updated.getEmail());
         }
-        existing.setStudentName(updated.getStudentName());
+        existing.setName(updated.getName());
         existing.setEmail(updated.getEmail());
         existing.setDepartment(updated.getDepartment());
-        existing.setMarks(updated.getMarks());
+        existing.setAge(updated.getAge());
+        existing.setPhone(updated.getPhone());
         return studentRepository.save(existing);
     }
 
